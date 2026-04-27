@@ -1,5 +1,5 @@
 # ============================================
-# 🤖 QWERTY AI - Default AI javob beradi
+# 🤖 O'TKIRBEK AI - Default AI javob beradi
 # Siz xohlasangiz qo'shimcha javob yozishingiz mumkin
 # ============================================
 
@@ -45,7 +45,7 @@ def groq_chat(prompt):
         "model": "llama-3.3-70b-versatile",
         "messages": [
             {"role": "system",
-             "content": "Sizning ismingiz QWERTY AI. Qisqa va aniq javob bering. O'zbek tilida javob bering."},
+             "content": "Sizning ismingiz O'tkirbek AI. Sizni O'tkirbek ismli dasturchi yaratgan. Qisqa va aniq javob bering. O'zbek tilida javob bering."},
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.7,
@@ -98,7 +98,7 @@ async def send_to_admin(bot, user_info, question, ai_answer):
         f"👤 Foydalanuvchi: {safe_name}\n"
         f"🆔 Username: @{user_info['username']}\n"
         f"\n💬 SAVOL:\n{safe_question}\n"
-        f"\n🤖 AI JAVOBI:\n{safe_answer}"
+        f"\n🤖 O'tkirbek AI JAVOBI:\n{safe_answer}"
     )
 
     await bot.send_message(
@@ -131,7 +131,7 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"━━━━━━━━━━━━━━━━━━━━━\n"
             f"👤 Foydalanuvchi: {question_data['full_name']}\n"
             f"💬 Savol:\n{question_data['question'][:300]}\n"
-            f"\n🤖 AI javobi:\n{question_data['ai_answer'][:500]}"
+            f"\n🤖 O'tkirbek AI javobi:\n{question_data['ai_answer'][:500]}"
         )
 
     elif action == "add":
@@ -142,7 +142,7 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"━━━━━━━━━━━━━━━━━━━━━\n"
             f"👤 Foydalanuvchi: {question_data['full_name']}\n"
             f"💬 Savol:\n{question_data['question'][:200]}\n"
-            f"\n🤖 AI javobi allaqachon yuborilgan.\n"
+            f"\n🤖 O'tkirbek AI javobi allaqachon yuborilgan.\n"
             f"Siz qo'shimcha javob yozishingiz mumkin.\n\n"
             f"📝 Javobingizni yozing:"
         )
@@ -187,9 +187,19 @@ async def handle_admin_reply(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "🤖 QWERTY AI\n\n"
+        "🤖 O'tkirbek AI\n\n"
         "Savolingizni yozing, men javob beraman.\n"
         "/help - Yordam"
+    )
+
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "📖 Yordam:\n\n"
+        "• Istalgan savolingizni yozishingiz mumkin\n"
+        "• Men sizga tez va aniq javob beraman\n"
+        "• /start - botni qayta ishga tushiradi\n\n"
+        "👨‍💻 Meni O'tkirbek ismli dasturchi yaratgan."
     )
 
 
@@ -227,11 +237,12 @@ def main():
     app = Application.builder().token(TELEGRAM_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CallbackQueryHandler(handle_callback))
     app.add_handler(MessageHandler(filters.TEXT & filters.User(ADMIN_USER_ID), handle_admin_reply))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & ~filters.User(ADMIN_USER_ID), handle_user))
 
-    print("🤖 QWERTY AI ishga tushdi...")
+    print("🤖 O'tkirbek AI ishga tushdi...")
     print("📢 Default AI javob beradi, siz qo'shimcha yozishingiz mumkin!")
     app.run_polling()
 
